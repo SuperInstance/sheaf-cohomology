@@ -23,7 +23,11 @@ fn an_edge_may_list_its_vertices_in_either_order() {
     cx.add_cell(4, 1, vec![1, 2], vec![1, 2]);
     cx.add_cell(5, 1, vec![2, 0], vec![2, 0]);
     cx.add_cell(6, 2, vec![0, 1, 2], vec![3, 4, 5]);
-    assert!(cx.boundary_matrix(1).multiply(&cx.boundary_matrix(2)).entries.is_empty());
+    assert!(cx
+        .boundary_matrix(1)
+        .multiply(&cx.boundary_matrix(2))
+        .entries
+        .is_empty());
 }
 
 #[test]
@@ -47,7 +51,12 @@ fn eigenvalues_of_a_larger_matrix_have_converged() {
         }
     }
     let frob: f64 = m.data.iter().flatten().map(|v| v * v).sum();
-    let eig: f64 = SheafLaplacian::new(m).eigenvalues().unwrap().iter().map(|v| v * v).sum();
+    let eig: f64 = SheafLaplacian::new(m)
+        .eigenvalues()
+        .unwrap()
+        .iter()
+        .map(|v| v * v)
+        .sum();
     assert!((frob - eig).abs() < 1e-8 * frob, "{frob} {eig}");
 }
 
