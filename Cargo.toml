@@ -6,6 +6,11 @@ description = "Cellular sheaves on finite graphs and simplicial complexes: Betti
 license = "MIT"
 repository = "https://github.com/SuperInstance/sheaf-cohomology"
 
+homepage = "https://github.com/SuperInstance/sheaf-cohomology"
+documentation = "https://docs.rs/sheaf-cohomology"
+readme = "README.md"
+keywords = ["sheaf", "cohomology", "math", "algorithms"]
+categories = ["mathematics", "algorithms"]
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
